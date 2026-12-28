@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أفريقيا سبقت إلى شبكة الأمان.. ومصر خارجها | مصراوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            masrawyNavy: '#008ed6',
+            masrawyRed: '#d92525',
+            masrawyGold: '#f29f05',
+            masrawyGreen: '#1e5e32',
+            paper: '#faf6ed',
+            paperOuter: '#d8d4c8',
+          },
+          fontFamily: {
+            playpen: ['"Playpen Sans Arabic"', 'sans-serif'],
+            sans: ['"Playpen Sans Arabic"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body, * { font-family: 'Playpen Sans Arabic', sans-serif !important; }
+    body {
+      background-color: #d8d4c8;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: #1f2937;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .paper-sheet {
+      background-color: #faf6ed;
+      background-image:
+        linear-gradient(to right, rgba(0, 142, 214, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 142, 214, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 2.5px solid #008ed6;
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 6px 8px 0px rgba(0, 142, 214, 0.16);
+    }
+    .sketch-box {
+      background-color: #fffdf8;
+      border: 2.5px solid #008ed6;
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 5px 6px 0px rgba(0, 142, 214, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .sketch-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      background-image: repeating-linear-gradient(-35deg, currentColor 0px, currentColor 2px, transparent 2px, transparent 10px);
+    }
+    .sketch-box-tilt-1 { transform: rotate(-1deg); }
+    .sketch-box-tilt-2 { transform: rotate(0.8deg); }
+    .sketch-box-tilt-3 { transform: rotate(-0.7deg); }
+    .sketch-box-tilt-4 { transform: rotate(0.9deg); }
+    .sketch-box:hover { transform: translateY(-4px) rotate(0deg) scale(1.01); box-shadow: 7px 9px 0px rgba(0, 142, 214, 0.28); }
+    .sketch-box-red { border-color: #d92525; color: #d92525; box-shadow: 5px 6px 0px rgba(217, 37, 37, 0.2); }
+    .sketch-box-green { border-color: #1e5e32; color: #1e5e32; box-shadow: 5px 6px 0px rgba(30, 94, 50, 0.2); }
+    .sketch-box-gold { border-color: #f29f05; color: #b45309; box-shadow: 5px 6px 0px rgba(242, 159, 5, 0.2); }
+    .sticky-note {
+      background-color: #fef3c7;
+      border: 2.5px dashed #f29f05;
+      border-radius: 18px 255px 15px 225px / 225px 15px 255px 15px;
+      box-shadow: 4px 5px 0px rgba(242, 159, 5, 0.25);
+      transform: rotate(-0.5deg);
+    }
+    .marker-splash {
+      background: linear-gradient(108deg, rgba(242, 159, 5, 0) 0%, rgba(242, 159, 5, 0.45) 8%, rgba(255, 224, 102, 0.65) 55%, rgba(242, 159, 5, 0.4) 92%, rgba(242, 159, 5, 0) 100%);
+      padding: 0 6px;
+      border-radius: 6px;
+    }
+    .marker-gold {
+      background: linear-gradient(120deg, rgba(242, 159, 5, 0) 0%, rgba(242, 159, 5, 0.35) 12%, rgba(242, 159, 5, 0.35) 88%, rgba(242, 159, 5, 0) 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 min-h-screen flex items-center justify-center font-playpen">
+  <main class="paper-sheet w-full max-w-6xl p-4 sm:p-7 md:p-8">
+    <header class="mb-5">
+      <h1 class="text-lg sm:text-xl md:text-2xl font-bold text-masrawyNavy leading-snug">
+        <span class="marker-splash">أفريقيا سبقت إلى شبكة الأمان..</span> ومصر <span class="text-masrawyRed underline decoration-wavy decoration-2">خارج الوكالة</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-gray-600 mt-1.5 font-medium">
+        مقارنة 3 تجارب إقليمية للتأمين ضد مخاطر المناخ مقابل الوضع الحالي في مصر
+      </p>
+    </header>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-6">
+      <article class="sketch-box sketch-box-tilt-1 text-masrawyNavy p-4 flex flex-col justify-between">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-sm sm:text-base font-bold text-gray-800">الوكالة الأفريقية لقدرة المخاطر</h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-masrawyNavy border border-sky-300 whitespace-nowrap">تأمين سيادي</span>
+          </div>
+          <p class="num text-2xl sm:text-3xl font-extrabold text-masrawyNavy leading-tight">39 <span class="text-xs sm:text-sm font-bold">دولة عضو</span></p>
+          <p class="text-xs text-gray-700 mt-2 leading-relaxed">
+            مدفوعات بلغت <strong class="num text-masrawyNavy">84.8 مليون دولار</strong> في 2024 لدعم الدول المتضررة من الكوارث المناخية.
+          </p>
+        </div>
+        <div class="relative z-10 mt-3 pt-2 border-t border-dashed border-sky-300 text-[11px] font-semibold text-gray-600">
+          الأخطار: الجفاف والفيضانات والأعاصير
+        </div>
+      </article>
+
+      <article class="sketch-box sketch-box-green sketch-box-tilt-2 p-4 flex flex-col justify-between">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-sm sm:text-base font-bold text-gray-800">كينيا وإثيوبيا</h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-masrawyGreen border border-emerald-300 whitespace-nowrap">ثروة حيوانية</span>
+          </div>
+          <p class="num text-2xl sm:text-3xl font-extrabold text-masrawyGreen leading-tight">+200 <span class="text-xs sm:text-sm font-bold">ألف مربي</span></p>
+          <p class="text-xs text-gray-700 mt-2 leading-relaxed">
+            مدفوعات بنحو <strong class="num text-masrawyGreen">11 مليون دولار</strong> اعتماداً على رصد تدهور الغطاء النباتي بالأقمار الصناعية.
+          </p>
+        </div>
+        <div class="relative z-10 mt-3 pt-2 border-t border-dashed border-emerald-300 text-[11px] font-semibold text-masrawyGreen">
+          خفض الاعتماد على المساعدات بنحو الثلث
+        </div>
+      </article>
+
+      <article class="sketch-box sketch-box-gold sketch-box-tilt-3 p-4 flex flex-col justify-between">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-sm sm:text-base font-bold text-gray-800">المغرب</h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 whitespace-nowrap">متعدد المخاطر</span>
+          </div>
+          <p class="num text-2xl sm:text-3xl font-extrabold text-amber-600 leading-tight">90% <span class="text-xs sm:text-sm font-bold">دعم للقسط</span></p>
+          <p class="text-xs text-gray-700 mt-2 leading-relaxed">
+            نموذج يجمع بين تقييم الإنتاجية والتأمين متعدد المخاطر وتصل تغطيته لنحو <strong class="num text-amber-700">مليون هكتار</strong>.
+          </p>
+        </div>
+        <div class="relative z-10 mt-3 pt-2 border-t border-dashed border-amber-300 text-[11px] font-semibold text-amber-800">
+          في بعض الحالات بدعم حكومي مباشر
+        </div>
+      </article>
+
+      <article class="sketch-box sketch-box-red sketch-box-tilt-4 p-4 flex flex-col justify-between">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-sm sm:text-base font-bold text-gray-800">مصر</h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-masrawyRed border border-red-300 whitespace-nowrap">خارج الوكالة</span>
+          </div>
+          <p class="num text-2xl sm:text-3xl font-extrabold text-masrawyRed leading-tight">غير عضو</p>
+          <p class="text-xs text-gray-700 mt-2 leading-relaxed">
+            لا تظهر ضمن الدول الموقعة أو المصادقة على معاهدة إنشاء الوكالة الأفريقية لقدرة المخاطر.
+          </p>
+        </div>
+        <div class="relative z-10 mt-3 pt-2 border-t border-dashed border-red-300 text-[11px] font-semibold text-masrawyRed">
+          ولا يوجد برنامج وطني تشغيلي شامل بعد
+        </div>
+      </article>
+    </section>
+
+    <section class="sketch-box text-masrawyNavy p-4 sm:p-5 mb-5">
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm sm:text-base md:text-lg font-bold text-gray-800">حجم المدفوعات التأمينية المعلنة</h2>
+        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-masrawyNavy border border-sky-300">بالمليون دولار</span>
+      </div>
+      <div class="relative z-10 h-52 sm:h-56 w-full">
+        <canvas id="africaPayoutsChart"></canvas>
+      </div>
+    </section>
+
+    <section class="sticky-note p-3.5 sm:p-4 mb-5">
+      <p class="text-xs sm:text-sm leading-relaxed text-gray-800">
+        عدم عضوية مصر في الوكالة لا يمنعها من بناء برنامج وطني مستقل، لكنه يسلط الضوء على <span class="marker-gold font-semibold">الفجوة في أدوات تجميع المخاطر</span> وتمويل الاستجابة للكوارث المناخية قبل تحولها إلى أعباء فردية على الفلاح.
+      </p>
+    </section>
+
+    <footer class="pt-3.5 border-t-2 border-dashed border-sky-300 flex flex-wrap justify-between items-center gap-4 text-xs sm:text-sm">
+      <div class="space-y-0.5 text-gray-700 flex-1 min-w-[240px]">
+        <p>إعداد: <span class="font-semibold text-gray-900">إبراهيم الهادي عيسى</span></p>
+        <p class="text-[11px] sm:text-xs leading-relaxed text-gray-600">
+          المصدر:
+          <a href="https://arcltd.org/wp-content/uploads/2025/10/ARC-report-2024-English-rev.pdf" target="_blank" rel="noopener noreferrer" class="text-masrawyNavy underline hover:text-masrawyRed transition-colors">
+            التقرير السنوي للذراع التأمينية للوكالة الأفريقية (2024)
+          </a>،
+          المعهد الدولي لبحوث الثروة الحيوانية، و
+          <a href="https://www.swissre.com/reinsurance/insights/morocco-crop-reinsurance.html" target="_blank" rel="noopener noreferrer" class="text-masrawyNavy underline hover:text-masrawyRed transition-colors">
+            دراسة شركة سويس ري لإعادة التأمين
+          </a>.
+        </p>
+      </div>
+      <div class="flex items-center justify-end shrink-0">
+        <a href="https://www.masrawy.com" target="_blank" rel="noopener noreferrer" class="inline-block" aria-label="موقع مصراوي">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/1/12/Masrawy.png"
+            onerror="this.onerror=null;this.src='https://placehold.co/110x33/008ed6/ffffff?text=Masrawy';"
+            alt="مصراوي"
+            class="h-7 sm:h-8 w-auto object-contain transition-transform hover:scale-105"
+          />
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const CHART_FONT = "'Playpen Sans Arabic', sans-serif";
+    Chart.defaults.font.family = CHART_FONT;
+    function createSketchPattern(bgColor, stripeColor, angleDeg) {
+      const pCanvas = document.createElement('canvas');
+      pCanvas.width = 24; pCanvas.height = 24;
+      const pCtx = pCanvas.getContext('2d');
+      pCtx.fillStyle = bgColor; pCtx.fillRect(0, 0, 24, 24);
+      pCtx.save(); pCtx.translate(12, 12); pCtx.rotate((angleDeg * Math.PI) / 180);
+      pCtx.strokeStyle = stripeColor; pCtx.lineWidth = 3;
+      pCtx.beginPath();
+      pCtx.moveTo(-24, -8); pCtx.lineTo(24, -8);
+      pCtx.moveTo(-24, 4); pCtx.lineTo(24, 4);
+      pCtx.moveTo(-24, 16); pCtx.lineTo(24, 16);
+      pCtx.stroke(); pCtx.restore();
+      return document.createElement('canvas').getContext('2d').createPattern(pCanvas, 'repeat');
+    }
+    new Chart(document.getElementById('africaPayoutsChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['الوكالة الأفريقية لقدرة المخاطر (2024)', 'برامج الثروة الحيوانية (كينيا وإثيوبيا)'],
+        datasets: [{
+          data: [84.8, 11.0],
+          backgroundColor: [
+            createSketchPattern('#008ed6', 'rgba(242, 159, 5, 0.45)', -30),
+            createSketchPattern('#1e5e32', 'rgba(254, 243, 199, 0.45)', 30)
+          ],
+          borderColor: ['#1f2937', '#1f2937'],
+          borderWidth: 2,
+          borderRadius: { topLeft: 10, topRight: 4 },
+          barPercentage: 0.45
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { left: 16, right: 105 } },
+        scales: {
+          x: {
+            min: 0, max: 100,
+            ticks: { callback: (v) => v === 0 ? '0' : v + ' مليون', color: '#6b7280', font: { family: CHART_FONT, size: 11, weight: '600' } },
+            grid: { color: 'rgba(0, 142, 214, 0.1)' },
+            border: { display: false }
+          },
+          y: {
+            ticks: { color: '#1f2937', font: { family: CHART_FONT, size: 12, weight: '700' } },
+            grid: { display: false },
+            border: { color: '#1f2937', width: 2 }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            rtl: true, backgroundColor: '#008ed6',
+            titleFont: { family: CHART_FONT, size: 12, weight: '700' },
+            bodyFont: { family: CHART_FONT, size: 11 },
+            padding: 10, cornerRadius: 8,
+            callbacks: { label: (ctx) => ` ${ctx.parsed.x} مليون دولار` }
+          }
+        }
+      },
+      plugins: [{
+        id: 'valueLabels',
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart; ctx.save();
+          ctx.font = `700 12px ${CHART_FONT}`;
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#111827';
+          chart.getDatasetMeta(0).data.forEach((bar, i) => {
+            const val = chart.data.datasets[0].data[i];
+            ctx.fillText(val + ' مليون دولار', bar.x + 8, bar.y);
+          });
+          ctx.restore();
+        }
+      }]
+    });
+  </script>
+</body>
+</html>
